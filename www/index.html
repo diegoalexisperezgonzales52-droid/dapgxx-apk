@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DAPGXX — Panel Gaming</title>
+  <link rel="stylesheet" href="gaming.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #07090f;
+      color: #f3f6ff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .section-box {
+      background: #121622;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .row-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    input, select {
+      background: #0b0e17;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    input[type="number"] {
+      width: 115px;
+    }
+    .member-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .role-pill {
+      background: rgba(41, 121, 255, 0.2);
+      color: #82b1ff;
+      border: 1px solid rgba(41, 121, 255, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .member-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-warn {
+      background: linear-gradient(135deg, #ffd54f, #ff9100);
+      color: #090b10;
+    }
+    .btn-wa {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #00e676, #00b0ff);
+      color: #05080c;
+    }
+    .sub-note {
+      font-size: 12px;
+      color: #9fb0d0;
+      margin-top: 6px;
+    }
+    .music-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 229, 255, 0.14);
+      color: #00e5ff;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="gaming-panel">
+    <div class="gaming-header">
+      <div>
+        <h2 style="margin:0;font-size:18px;">DAPGXX • HONOR &amp; MIEMBROS</h2>
+        <div class="sub-note">Reinicio semanal automático • Control de honor y roles</div>
+        <span class="music-pill" id="music-status">MÚSICA ACTIVA (FIJA)</span>
+      </div>
+      <span class="badge-weekly" id="week-label">SEMANA ACTUAL</span>
+    </div>
+
+    <div class="confirm-box">
+      <p style="margin:0;font-size:13px;line-height:1.45;">
+        <strong>Confirmación rápida:</strong> Envía captura de tu honor al
+        <span class="phone-tag">917472618</span> para verificarlo rápido. Si no,
+        espera a que entre a la app a revisarlo y aceptarlo.
+      </p>
+      <a
+        class="btn-gaming btn-wa"
+        href="https://wa.me/51917472618?text=Hola%2C%20env%C3%ADo%20captura%20de%20mi%20honor%20diario%20DAPGXX%20para%20confirmar."
+        target="_blank"
+        rel="noopener"
+      >
+        Enviar captura al 917472618
+      </a>
+    </div>
+
+    <div class="section-box">
+      <strong>Registrar / Actualizar honor diario</strong>
+      <form id="form-honor" class="row-form">
+        <input id="nombreJugador" type="text" placeholder="Nombre o ID del jugador" required />
+        <input id="honorHoy" type="number" min="0" placeholder="Honor hoy" required />
+        <select id="rolNuevo">
+          <option value="Miembro normal">Miembro normal</option>
+          <option value="Decano">Decano</option>
+          <option value="Administrador">Administrador</option>
+        </select>
+        <button type="submit" class="btn-gaming">Guardar / Aprobar</button>
+      </form>
+      <div class="sub-note">
+        Al guardar o actualizar honor, se suma al acumulado semanal y puedes editarlo cuando quieras.
+      </div>
+    </div>
+
+    <div id="lista-registros"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dapgxx_registros_v2";
+    const WEEK_KEY = "dapgxx_semana_id";
+    const listaEl = document.getElementById("lista-registros");
+    const formEl = document.getElementById("form-honor");
+    const weekLabelEl = document.getElementById("week-label");
+    const musicStatusEl = document.getElementById("music-status");
+
+    function obtenerClaveSemana() {
+      const hoy = new Date();
+      const inicioAno = new Date(hoy.getFullYear(), 0, 1);
+      const dias = Math.floor((hoy - inicioAno) / 86400000);
+      const semana = Math.ceil((dias + inicioAno.getDay() + 1) / 7);
+      return `${hoy.getFullYear()}-W${semana}`;
+    }
+
+    const datosIniciales = [
+      { id: "1", nombre: "JugadorEjemplo", rol: "Decano", honorHoy: 150, honorTotal: 1240 },
+      { id: "2", nombre: "NuevoRegistro", rol: "Miembro normal", honorHoy: 80, honorTotal: 320 }
+    ];
+
+    function cargarDatos() {
+      const semanaActual = obtenerClaveSemana();
+      weekLabelEl.textContent = semanaActual;
+      const semanaGuardada = localStorage.getItem(WEEK_KEY);
+
+      let lista = [];
+      try {
+        lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...datosIniciales];
+      } catch {
+        lista = [...datosIniciales];
+      }
+
+      if (semanaGuardada && semanaGuardada !== semanaActual) {
+        lista = lista.map((item) => ({
+          ...item,
+          honorHoy: 0,
+          honorTotal: 0
+        }));
+      }
+
+      localStorage.setItem(WEEK_KEY, semanaActual);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      return lista;
+    }
+
+    let registros = cargarDatos();
+
+    function guardarYRenderizar() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+      renderizar();
+    }
+
+    function renderizar() {
+      if (!registros.length) {
+        listaEl.innerHTML = '<div class="section-box sub-note">No hay registros. Agrega uno arriba.</div>';
+        return;
+      }
+
+      listaEl.innerHTML = registros.map((item) => `
+        <div class="member-card" data-id="${item.id}">
+          <div class="member-info">
+            <strong class="member-name">${item.nombre}</strong>
+            <span class="role-pill">${item.rol}</span>
+            <span class="honor-stat">Hoy: <strong>${item.honorHoy}</strong></span>
+            <span class="honor-stat">Semana: <strong>${item.honorTotal}</strong></span>
+          </div>
+          <div class="member-actions">
+            <input type="number" min="0" class="edit-honor-input" value="${item.honorHoy}" aria-label="Editar honor diario" />
+            <button type="button" class="btn-gaming btn-warn btn-editar-honor">Actualizar honor</button>
+            <select class="role-select" aria-label="Cambiar rol">
+              <option value="Miembro normal" ${item.rol === "Miembro normal" ? "selected" : ""}>Miembro normal</option>
+              <option value="Decano" ${item.rol === "Decano" ? "selected" : ""}>Decano</option>
+              <option value="Administrador" ${item.rol === "Administrador" ? "selected" : ""}>Administrador</option>
+            </select>
+            <button type="button" class="btn-gaming btn-save-role">Guardar rol</button>
+            <button type="button" class="btn-gaming btn-delete">Eliminar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombreJugador").value.trim();
+      const honorHoy = Number(document.getElementById("honorHoy").value || 0);
+      const rol = document.getElementById("rolNuevo").value;
+      if (!nombre) return;
+
+      const existente = registros.find((r) => r.nombre.toLowerCase() === nombre.toLowerCase());
+      if (existente) {
+        existente.honorHoy = honorHoy;
+        existente.honorTotal = Number(existente.honorTotal || 0) + honorHoy;
+        existente.rol = rol;
+      } else {
+        registros.unshift({
+          id: String(Date.now()),
+          nombre,
+          rol,
+          honorHoy,
+          honorTotal: honorHoy
+        });
+      }
+
+      formEl.reset();
+      guardarYRenderizar();
+    });
+
+    listaEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".member-card");
+      if (!card) return;
+      const id = card.dataset.id;
+      const idx = registros.findIndex((r) => r.id === id);
+      if (idx === -1) return;
+
+      if (e.target.classList.contains("btn-delete")) {
+        registros.splice(idx, 1);
+        card.remove();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+        if (!registros.length) renderizar();
+      } else if (e.target.classList.contains("btn-save-role")) {
+        const nuevoRol = card.querySelector(".role-select").value;
+        registros[idx].rol = nuevoRol;
+        guardarYRenderizar();
+      } else if (e.target.classList.contains("btn-editar-honor")) {
+        const nuevoHonorHoy = Number(card.querySelector(".edit-honor-input").value || 0);
+        const diferencia = nuevoHonorHoy - Number(registros[idx].honorHoy || 0);
+        registros[idx].honorHoy = nuevoHonorHoy;
+        registros[idx].honorTotal = Math.max(0, Number(registros[idx].honorTotal || 0) + diferencia);
+        guardarYRenderizar();
+      }
+    });
+
+    // Música fija al entrar (sin botón de apagar)
+    (function iniciarMusicaFija() {
+      let audioCtx = null;
+      let started = false;
+
+      const arrancarPulso = () => {
+        if (started) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const notas = [110, 146.83, 164.81, 196];
+        let paso = 0;
+
+        setInterval(() => {
+          if (!audioCtx) return;
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = notas[paso % notas.length];
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.46);
+          paso++;
+        }, 500);
+
+        started = true;
+        musicStatusEl.textContent = "MÚSICA ACTIVA (SIN APAGADO)";
+      };
+
+      window.addEventListener("pointerdown", arrancarPulso, { once: true });
+      window.addEventListener("touchstart", arrancarPulso, { once: true });
+      arrancarPulso();
+    })();
+
+    renderizar();
+  </script>
+</body>
+</html>
