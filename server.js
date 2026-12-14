@@ -158,7 +158,12 @@ app.delete("/api/registros/:id", async (req, res) => {
 
 initDB()
   .then(() => {
-    app.listen(PORT, () => {
+    
+const path = require("path");
+app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.listen(PORT, () => {
       console.log(`API DAPGXX corriendo en puerto ${PORT}`);
     });
   })
