@@ -1,315 +1,818 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DAPGXX — Panel Gaming</title>
-  <link rel="stylesheet" href="gaming.css" />
-  <style>
-    body {
-      margin: 0;
-      padding: 14px;
-      background: #07090f;
-      color: #f3f6ff;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .section-box {
-      background: #121622;
-      border: 1px solid rgba(0, 229, 255, 0.22);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .row-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    input, select {
-      background: #0b0e17;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 14px;
-    }
-    input[type="number"] {
-      width: 115px;
-    }
-    .member-info {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .role-pill {
-      background: rgba(41, 121, 255, 0.2);
-      color: #82b1ff;
-      border: 1px solid rgba(41, 121, 255, 0.45);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .member-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .btn-warn {
-      background: linear-gradient(135deg, #ffd54f, #ff9100);
-      color: #090b10;
-    }
-    .btn-wa {
-      margin-top: 8px;
-      background: linear-gradient(135deg, #00e676, #00b0ff);
-      color: #05080c;
-    }
-    .sub-note {
-      font-size: 12px;
-      color: #9fb0d0;
-      margin-top: 6px;
-    }
-    .music-pill {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(0, 229, 255, 0.14);
-      color: #00e5ff;
-      border: 1px solid rgba(0, 229, 255, 0.35);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>DAPGXX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#351014 0%,#101010 48%);color:white;font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:25px 18px 50px}
+h1{color:#ff3030;text-align:center;font-size:42px;margin-top:35px;text-shadow:0 0 18px #ff303088;letter-spacing:3px}
+.sub{text-align:center;color:#aaa;margin-bottom:35px;letter-spacing:2px;font-size:12px}
+.card{background:linear-gradient(145deg,#222,#171717);border:1px solid #49272b;border-radius:17px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #0008;animation:appear .35s ease both}
+input{width:100%;padding:14px;margin:9px 0;background:#111;color:white;border:1px solid #555;border-radius:9px;font-size:16px;outline:none;transition:.2s}
+input:focus{border-color:#ff3030;box-shadow:0 0 0 3px #ff303022}
+button{width:100%;padding:14px;margin-top:12px;background:linear-gradient(110deg,#b91525,#f33b43);color:white;border:1px solid #ff5555;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform .15s,box-shadow .2s,filter .2s}
+button:hover{box-shadow:0 0 18px #ff303066;filter:brightness(1.12)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.55;cursor:wait;filter:grayscale(.4)}
+button.secondary{background:#383838;border-color:#555}
+.hidden{display:none}
+#message{color:#fff;text-align:center;margin-top:15px;padding:12px;border-radius:10px;background:#292020;border:1px solid #713039;min-height:20px;transition:.2s}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Entrada moderna DAPGXX */
+#dapg-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#3b0d14 0%,#12080a 52%,#070709 100%);transition:opacity .45s ease,visibility .45s ease;padding:24px}
+#dapg-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-badge{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-weight:900;font-size:28px;letter-spacing:2px;color:#fff;background:linear-gradient(135deg,#ff2a3c,#7c0b16);border:1px solid rgba(255,110,120,.55);box-shadow:0 0 28px rgba(255,42,60,.45),inset 0 0 14px rgba(255,255,255,.16);animation:pulseBadge 1.5s ease-in-out infinite}
+.splash-title{margin:0;font-size:30px;letter-spacing:5px;font-weight:800;color:#fff;text-shadow:0 0 18px rgba(255,48,70,.65)}
+.splash-tag{margin:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#f59aa2}
+.splash-bar{width:min(240px,75vw);height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.splash-bar>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff3030,#ff7847);box-shadow:0 0 12px rgba(255,60,60,.8);animation:loadBar 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.splash-skip{margin-top:6px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#ddd;width:auto;padding:6px 16px;font-size:12px;letter-spacing:1.5px;border-radius:999px;box-shadow:none}
+.splash-skip:hover{background:rgba(255,255,255,.08);filter:none;box-shadow:none}
+@keyframes loadBar{0%{width:0}65%{width:78%}100%{width:100%}}
+@keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 25%,#000 20%,transparent 82%)}
+main{position:relative;z-index:1}
+.card{backdrop-filter:blur(10px);background:linear-gradient(155deg,rgba(36,18,22,.86),rgba(16,16,20,.92))!important;border:1px solid rgba(255,70,85,.28)!important;box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{border-color:rgba(255,75,90,.48)!important}
+h1{background:linear-gradient(180deg,#ffffff 10%,#ff4757 65%,#b81424 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(255,48,64,.45))}
+
+
+@keyframes splashAutoOut{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+#dapg-splash{animation:splashAutoOut 1.45s ease forwards}
+
+
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+@keyframes floatGlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+.dapg-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;margin-bottom:14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,80,95,.25);font-size:12px;letter-spacing:1px}
+.dapg-live{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#ffd2d6}
+.dapg-live-dot{width:8px;height:8px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 10px #ff3b4e;animation:pulseDot 1.6s infinite}
+.dapg-pill{color:#bbb;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+
+.dapg-music-btn{position:fixed;right:16px;bottom:16px;z-index:9500;width:auto;margin:0;padding:11px 16px;border-radius:999px;font-size:13px;letter-spacing:.6px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,#8f0d1c,#e02838);border:1px solid rgba(255,130,140,.5);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(255,48,70,.35);animation:floatGlow 3s ease-in-out infinite}
+.dapg-music-btn.muted{background:rgba(24,24,28,.92);border-color:rgba(255,255,255,.18);color:#ccc;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+
+
+/* HUD Avanzado DAPGXX */
+.dapg-hud{margin-bottom:16px;padding:12px 14px;border-radius:14px;background:rgba(15,15,20,.78);border:1px solid rgba(255,80,95,.26);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.dapg-hud-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;margin-bottom:10px}
+.dapg-metric{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f3d6da;font-weight:700;letter-spacing:.5px}
+.dapg-metric.ok{border-color:rgba(70,225,140,.35);color:#b9f8d3}
+.dapg-metric.warn{border-color:rgba(255,190,60,.4);color:#ffe4a3}
+.dapg-hud-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dapg-hud-btn{margin:0;padding:8px 6px;font-size:11px;letter-spacing:.4px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#eee;box-shadow:none}
+.dapg-hud-btn:hover{background:rgba(255,48,70,.2);border-color:rgba(255,90,105,.5);filter:none;box-shadow:none}
+.dapg-hud-btn.danger:hover{background:rgba(210,35,50,.28)}
+.dapg-toast{position:fixed;left:16px;bottom:16px;z-index:9600;max-width:75vw;padding:10px 14px;border-radius:11px;background:rgba(20,20,26,.95);border:1px solid rgba(255,80,95,.45);color:#fff;font-size:12px;box-shadow:0 10px 25px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.dapg-toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:380px){.dapg-hud-actions{grid-template-columns:repeat(2,1fr)}}
+
+
+/* === DAPGXX PRO ESPORTS UI === */
+:root{
+  --bg-deep:#07070a;
+  --bg-surface:rgba(18,18,24,.78);
+  --border-subtle:rgba(255,255,255,.08);
+  --border-crimson:rgba(255,56,76,.35);
+  --crimson:#ff2e44;
+  --crimson-glow:rgba(255,46,68,.42);
+  --text-main:#f5f6fa;
+  --text-muted:#9ca3af;
+}
+
+body{
+  background:
+    radial-gradient(circle at 15% 10%, rgba(190,18,38,.22) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(140,12,28,.18) 0%, transparent 45%),
+    linear-gradient(180deg, #0b0b10 0%, #060608 100%) !important;
+  color:var(--text-main) !important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif !important;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+main{
+  max-width:460px !important;
+  padding:22px 16px 84px !important;
+}
+
+/* Encabezado de marca con emblema */
+.dapg-brand-header{
+  text-align:center;
+  margin:10px 0 24px;
+  animation:appear .45s cubic-bezier(.22,1,.36,1) both;
+}
+.dapg-crest{
+  width:64px;
+  height:64px;
+  margin:0 auto 12px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg, rgba(255,46,68,.2), rgba(20,20,26,.9));
+  border:1px solid rgba(255,75,92,.45);
+  box-shadow:0 12px 30px rgba(0,0,0,.6), 0 0 24px rgba(255,46,68,.28), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.dapg-crest svg{
+  width:34px;
+  height:34px;
+  filter:drop-shadow(0 0 8px rgba(255,56,76,.7));
+}
+h1{
+  margin:0 !important;
+  font-size:36px !important;
+  font-weight:900 !important;
+  letter-spacing:5px !important;
+  line-height:1.1;
+}
+.sub{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:8px 0 0 !important;
+  color:var(--text-muted) !important;
+  font-size:11px !important;
+  font-weight:700;
+  letter-spacing:3px !important;
+  text-transform:uppercase;
+}
+.sub::before,.sub::after{
+  content:"";
+  height:1px;
+  width:28px;
+  background:linear-gradient(90deg,transparent,rgba(255,65,85,.6),transparent);
+}
+
+/* Topbar elegante */
+.dapg-topbar{
+  backdrop-filter:blur(12px);
+  background:rgba(16,16,22,.72) !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  padding:8px 14px !important;
+}
+
+/* Tarjetas Glass Premium */
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px !important;
+  padding:24px 20px !important;
+  background:linear-gradient(165deg, rgba(26,26,34,.85) 0%, rgba(13,13,18,.94) 100%) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  box-shadow:0 20px 45px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,65,85,.75),transparent);
+}
+.card h2{
+  margin:0 0 14px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:.6px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.card h2::before{
+  content:"";
+  width:4px;
+  height:18px;
+  border-radius:4px;
+  background:linear-gradient(180deg,#ff3b52,#9e0b1c);
+  box-shadow:0 0 10px var(--crimson-glow);
+}
+
+/* Inputs estilizados */
+input{
+  background:rgba(9,9,13,.85) !important;
+  border:1px solid rgba(255,255,255,.11) !important;
+  border-radius:12px !important;
+  padding:14px 15px !important;
+  font-size:15px !important;
+  color:#fff !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.45);
+}
+input::placeholder{color:#6b7280}
+input:focus{
+  border-color:var(--crimson) !important;
+  background:rgba(14,14,20,.98) !important;
+  box-shadow:0 0 0 3px rgba(255,46,68,.18), inset 0 2px 6px rgba(0,0,0,.4) !important;
+}
+
+/* Botones con destello */
+button{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px !important;
+  padding:14px 16px !important;
+  font-size:14px !important;
+  font-weight:800 !important;
+  letter-spacing:1.2px !important;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,#e11d38 0%,#9f0f23 100%) !important;
+  border:1px solid rgba(255,110,125,.45) !important;
+  box-shadow:0 10px 24px rgba(200,20,42,.35), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+button:not(.secondary):not(.dapg-hud-btn):not(.dapg-music-btn):not(.splash-skip)::after{
+  content:"";
+  position:absolute;
+  top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-22deg);
+  animation:btnShimmer 4.2s infinite;
+}
+@keyframes btnShimmer{0%,72%{left:-100%}100%{left:160%}}
+
+button.secondary{
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  color:#d1d5db !important;
+  box-shadow:none !important;
+}
+button.secondary:hover{
+  background:rgba(255,255,255,.1) !important;
+  border-color:rgba(255,255,255,.22) !important;
+  color:#fff !important;
+}
+
+/* HUD y Música integrados */
+.dapg-hud{
+  backdrop-filter:blur(12px);
+  background:rgba(15,15,21,.76) !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:16px !important;
+}
+.dapg-hud-btn{
+  text-transform:uppercase;
+  font-weight:700 !important;
+  font-size:10.5px !important;
+  letter-spacing:.6px !important;
+  background:rgba(255,255,255,.04) !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+}
+.dapg-music-btn{
+  backdrop-filter:blur(10px);
+  font-size:12px !important;
+  padding:10px 15px !important;
+  text-transform:none !important;
+  letter-spacing:.4px !important;
+}
+
+
+/* === NIVEL 2: CENTRO RAPIDO DEL CLAN === */
+.dapg-stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.dapg-stat-box{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:11px}
+.dapg-stat-label{color:#9ca3af;letter-spacing:.7px;text-transform:uppercase;display:block;font-size:9.5px}
+.dapg-stat-val{color:#fff;font-weight:800;font-size:13px;margin-top:2px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dapg-audio-dock{position:fixed;right:16px;bottom:16px;z-index:9500;display:flex;align-items:center;gap:6px}
+.dapg-audio-dock .dapg-music-btn{position:static;animation:none}
+.dapg-vol-btn{margin:0;padding:10px 11px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(20,20,26,.9);border:1px solid rgba(255,255,255,.16);color:#e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.dapg-vol-btn:hover{background:rgba(255,48,70,.22);border-color:rgba(255,90,105,.5);filter:none;box-shadow:none}
+.dapg-hud-hidden .dapg-hud,.dapg-hud-hidden .dapg-audio-dock{display:none !important}
+.dapg-focus-pill{position:fixed;right:16px;top:14px;z-index:9550;display:none;margin:0;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(20,20,26,.88);border:1px solid rgba(255,70,90,.45);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.dapg-hud-hidden .dapg-focus-pill{display:inline-flex;align-items:center;gap:5px}
+
+
+/* Evitar botones duplicados de musica */
+#musicToggle,
+[id*="music" i]:not(#dapg-bgm):not(#dapg-music-toggle):not(#dapg-audio-dock):not(#dapg-vol-toggle),
+button[aria-label*="música" i]:not(#dapg-music-toggle),
+button[aria-label*="musica" i]:not(#dapg-music-toggle){
+  display:none !important;
+}
+
+
+/* Dock de audio limpio y sin superposiciones */
+.dapg-audio-dock{
+  background:rgba(12,12,16,.96) !important;
+  padding:5px 7px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.75) !important;
+}
+
+
+/* === NIVEL 3: PULSO DE ACTIVIDAD Y SINCRONIZACION === */
+.dapg-pulse-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:8px;
+  padding:7px 11px;
+  border-radius:11px;
+  background:rgba(255,46,68,.07);
+  border:1px solid rgba(255,56,76,.22);
+  font-size:11px;
+  color:#f3d6da;
+}
+.dapg-pulse-text{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-weight:600;
+}
+.dapg-mini-sync{
+  margin:0 !important;
+  padding:4px 9px !important;
+  font-size:10px !important;
+  border-radius:8px !important;
+  letter-spacing:.5px !important;
+  flex-shrink:0;
+}
+
+
+/* Ajuste barra de pulso y boton SYNC */
+.dapg-pulse-bar{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+.dapg-pulse-text{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+button.dapg-mini-sync,
+#dapg-btn-sync{
+  width:auto !important;
+  min-width:0 !important;
+  flex:0 0 auto !important;
+  padding:5px 10px !important;
+  font-size:10px !important;
+  line-height:1.1 !important;
+  box-shadow:none !important;
+}
+button.dapg-mini-sync::after,
+#dapg-btn-sync::after{
+  display:none !important;
+}
+
+
+/* === NIVEL 4: REFINO VISUAL DE VISTAS DEL MENU === */
+#menu-content{
+  margin-top:14px;
+  padding:16px;
+  border-radius:16px;
+  background:rgba(16,16,22,.92);
+  border:1px solid rgba(255,56,76,.22);
+  box-shadow:0 12px 28px rgba(0,0,0,.55);
+}
+#menu-content h2{
+  margin-top:0;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:16px;
+  letter-spacing:.4px;
+}
+#menu-content p{
+  margin:8px 0;
+  padding:9px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  font-size:13px;
+  line-height:1.4;
+}
+
+
+/* === NIVEL 6: PANTALLA DE INICIO / LOGIN PRO === */
+#login, #register{
+  max-width:440px;
+  margin:22px auto 0;
+  padding:22px 20px;
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(22,22,30,.96), rgba(12,12,17,.96));
+  border:1px solid rgba(255,56,76,.28);
+  box-shadow:0 18px 42px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.05);
+}
+#login h1, #login h2, #register h1, #register h2{
+  margin-top:0;
+  margin-bottom:14px;
+  font-size:20px;
+  letter-spacing:.5px;
+  text-align:center;
+}
+#login input, #register input{
+  width:100%;
+  box-sizing:border-box;
+  margin-bottom:12px;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(8,8,12,.85);
+  color:#fff;
+  font-size:14px;
+  outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+#login input:focus, #register input:focus{
+  border-color:rgba(255,56,76,.75);
+  box-shadow:0 0 0 3px rgba(255,46,68,.18);
+}
+#login button, #register button{
+  width:100%;
+  margin-top:6px;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:13px;
+  letter-spacing:.5px;
+}
+
+
+/* === NIVEL 7: VER CONTRASEÑA Y BUSCADOR DE MIEMBROS === */
+.dapg-pw-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  margin-bottom:12px;
+}
+.dapg-pw-wrap input[type="password"],
+.dapg-pw-wrap input[type="text"]{
+  margin-bottom:0 !important;
+  padding-right:68px !important;
+}
+.dapg-pw-toggle{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:auto !important;
+  margin:0 !important;
+  padding:5px 9px !important;
+  border-radius:8px !important;
+  font-size:10px !important;
+  letter-spacing:.5px !important;
+  background:rgba(255,255,255,.08) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  color:#f5f5f7 !important;
+  box-shadow:none !important;
+}
+.dapg-pw-toggle::after{
+  display:none !important;
+}
+.dapg-member-search{
+  width:100%;
+  box-sizing:border-box;
+  margin:8px 0 12px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,56,76,.28);
+  background:rgba(10,10,15,.85);
+  color:#fff;
+  font-size:13px;
+  outline:none;
+}
+.dapg-member-search:focus{
+  border-color:rgba(255,56,76,.75);
+  box-shadow:0 0 0 3px rgba(255,46,68,.16);
+}
+.dapg-member-empty{
+  font-size:12px;
+  color:#b8b8c4;
+  margin:8px 0 0;
+}
+
+
+/* === NIVEL 8: CONTADOR DE SESION Y RESPETO DE ROLES === */
+.dapg-session-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:10px 0 14px;
+  padding:9px 12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,56,76,.24);
+  font-size:12px;
+  color:#e8e8ee;
+}
+.dapg-session-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.dapg-role-tag{
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  background:rgba(255,56,76,.18);
+  border:1px solid rgba(255,56,76,.4);
+  color:#ff8a96;
+}
+.dapg-session-timer{
+  font-variant-numeric:tabular-nums;
+  font-size:11px;
+  color:#b9b9c6;
+  white-space:nowrap;
+}
+
+
+/* === RESPONSIVE CHIP: COMPACTO EN MOVIL, NORMAL EN PC === */
+.dapg-session-chip{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  margin:10px 0 14px !important;
+  padding:9px 14px !important;
+  border-radius:12px !important;
+  font-size:12.5px !important;
+  min-height:0 !important;
+}
+.dapg-session-meta{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+}
+#dapg-chip-user{
+  max-width:none !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  white-space:nowrap !important;
+  font-weight:600 !important;
+}
+.dapg-role-tag{
+  padding:2px 8px !important;
+  font-size:10px !important;
+  line-height:1.3 !important;
+}
+.dapg-session-timer{
+  font-size:11.5px !important;
+  line-height:1.3 !important;
+  white-space:nowrap !important;
+}
+
+@media (max-width: 600px){
+  .dapg-session-chip{
+    margin:6px 0 10px !important;
+    padding:5px 8px !important;
+    border-radius:10px !important;
+    gap:6px !important;
+    font-size:10.5px !important;
+  }
+  .dapg-session-meta{
+    gap:5px !important;
+    flex-wrap:nowrap !important;
+    overflow:hidden !important;
+  }
+  #dapg-chip-user{
+    max-width:92px !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  .dapg-role-tag{
+    padding:1px 6px !important;
+    font-size:9px !important;
+    line-height:1.25 !important;
+  }
+  .dapg-session-timer{
+    font-size:10px !important;
+    line-height:1.25 !important;
+  }
+}
+
+
+/* === RESPONSIVE BOTON DE MUSICA: COMPACTO EN MOVIL, NORMAL EN PC === */
+.dapg-audio-dock{
+  right:16px !important;
+  bottom:16px !important;
+  gap:6px !important;
+}
+.dapg-audio-dock .dapg-music-btn{
+  padding:10px 15px !important;
+  font-size:13px !important;
+  gap:7px !important;
+}
+
+@media (max-width: 600px){
+  .dapg-audio-dock{
+    right:10px !important;
+    bottom:10px !important;
+    gap:4px !important;
+  }
+  .dapg-audio-dock .dapg-music-btn{
+    padding:7px 11px !important;
+    font-size:11px !important;
+    gap:5px !important;
+    letter-spacing:.3px !important;
+  }
+}
+
+
+/* === REFINO VISUAL DAPGXX: CONTRASTE, ESPACIADO Y RESPUESTA === */
+.card, .panel, .box, [class*="card"], [class*="panel"] {
+  backdrop-filter: blur(6px);
+}
+button:disabled, .btn:disabled, [aria-disabled="true"] {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  body {
+    -webkit-tap-highlight-color: rgba(224, 40, 56, 0.22);
+  }
+  input, select, textarea, button {
+    font-size: 16px;
+  }
+  .dapg-audio-dock .dapg-music-btn {
+    font-size: 11px !important;
+  }
+}
+
+
+/* === HUD COMPACTO EN CELULAR === */
+@media (max-width: 600px) {
+  #dapg-btn-ping, #dapg-btn-focus {
+    display: none !important;
+  }
+  #clan-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #clan-menu button {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 120px;
+  }
+}
+
+</style>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b0f17">
 </head>
 <body>
-  <div class="gaming-panel">
-    <div class="gaming-header">
-      <div>
-        <h2 style="margin:0;font-size:18px;">DAPGXX • HONOR &amp; MIEMBROS</h2>
-        <div class="sub-note">Reinicio semanal automático • Control de honor y roles</div>
-        <span class="music-pill" id="music-status">MÚSICA ACTIVA (FIJA)</span>
-      </div>
-      <span class="badge-weekly" id="week-label">SEMANA ACTUAL</span>
-    </div>
 
-    <div class="confirm-box">
-      <p style="margin:0;font-size:13px;line-height:1.45;">
-        <strong>Confirmación rápida:</strong> Envía captura de tu honor al
-        <span class="phone-tag">917472618</span> para verificarlo rápido. Si no,
-        espera a que entre a la app a revisarlo y aceptarlo.
-      </p>
-      <a
-        class="btn-gaming btn-wa"
-        href="https://wa.me/51917472618?text=Hola%2C%20env%C3%ADo%20captura%20de%20mi%20honor%20diario%20DAPGXX%20para%20confirmar."
-        target="_blank"
-        rel="noopener"
-      >
-        Enviar captura al 917472618
-      </a>
-    </div>
+<div id="dapg-splash" role="status" aria-label="Cargando DAPGXX">
+  <div class="splash-badge">DG</div>
+  <p class="splash-title">DAPGXX</p>
+  <p class="splash-tag">Iniciando sistema del clan</p>
+  <div class="splash-bar"><span></span></div>
+  <button type="button" class="splash-skip" id="dapg-skip-splash">ENTRAR YA</button>
+</div>
 
-    <div class="section-box">
-      <strong>Registrar / Actualizar honor diario</strong>
-      <form id="form-honor" class="row-form">
-        <input id="nombreJugador" type="text" placeholder="Nombre o ID del jugador" required />
-        <input id="honorHoy" type="number" min="0" placeholder="Honor hoy" required />
-        <select id="rolNuevo">
-          <option value="Miembro normal">Miembro normal</option>
-          <option value="Decano">Decano</option>
-          <option value="Administrador">Administrador</option>
-        </select>
-        <button type="submit" class="btn-gaming">Guardar / Aprobar</button>
-      </form>
-      <div class="sub-note">
-        Al guardar o actualizar honor, se suma al acumulado semanal y puedes editarlo cuando quieras.
-      </div>
-    </div>
+<main>
 
-    <div id="lista-registros"></div>
+<div class="dapg-topbar" id="dapg-topbar">
+  <span class="dapg-live"><span class="dapg-live-dot"></span>CLAN ACTIVO</span>
+  <span class="dapg-pill" id="dapg-session-badge">Modo Panel</span>
+</div>
+
+<header class="dapg-brand-header">
+  <div class="dapg-crest" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L4 5.5v6.2c0 5.2 3.4 9.9 8 11.3 4.6-1.4 8-6.1 8-11.3V5.5L12 2z" fill="rgba(255,46,68,0.28)"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+  <h1>DAPGXX</h1>
+  <p class="sub">PANEL OFICIAL DEL CLAN</p>
+</header>
+
+
+<section class="dapg-hud" id="dapg-hud" aria-label="Telemetría y acciones rápidas">
+  <div class="dapg-hud-top">
+    <span class="dapg-metric" id="dapg-ping-badge">API: -- ms</span>
+    <span class="dapg-metric" id="dapg-auth-badge">SESIÓN: INVITADO</span>
+  
+  <div class="dapg-stats-row" id="dapg-stats-row">
+    <div class="dapg-stat-box">
+      <span class="dapg-stat-label">Miembros</span>
+      <span class="dapg-stat-val" id="dapg-stat-members">--</span>
+    </div>
+    <div class="dapg-stat-box">
+      <span class="dapg-stat-label">Top Ranking</span>
+      <span class="dapg-stat-val" id="dapg-stat-top">--</span>
+    </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "dapgxx_registros_v2";
-    const WEEK_KEY = "dapgxx_semana_id";
-    const listaEl = document.getElementById("lista-registros");
-    const formEl = document.getElementById("form-honor");
-    const weekLabelEl = document.getElementById("week-label");
-    const musicStatusEl = document.getElementById("music-status");
+  <div class="dapg-pulse-bar" id="dapg-pulse-bar">
+    <span class="dapg-pulse-text" id="dapg-pulse-text">Actividad: en espera de sesión</span>
+    <button type="button" class="dapg-mini-sync" id="dapg-btn-sync">SYNC</button>
+    <button type="button" class="dapg-mini-sync" id="dapg-btn-invite">INVITAR</button>
+  </div>
 
-    function obtenerClaveSemana() {
-      const hoy = new Date();
-      const inicioAno = new Date(hoy.getFullYear(), 0, 1);
-      const dias = Math.floor((hoy - inicioAno) / 86400000);
-      const semana = Math.ceil((dias + inicioAno.getDay() + 1) / 7);
-      return `${hoy.getFullYear()}-W${semana}`;
-    }
+</div>
+  <div class="dapg-hud-actions" style="grid-template-columns:repeat(5,1fr)">
+    <button type="button" class="dapg-hud-btn" id="dapg-btn-ping">PING API</button>
+    <button type="button" class="dapg-hud-btn" id="dapg-btn-copy">COPIAR LINK</button>
+    <button type="button" class="dapg-hud-btn" id="dapg-btn-fs">PANTALLA</button>
+    <button type="button" class="dapg-hud-btn" id="dapg-btn-focus">ENFOQUE</button>
+    <button type="button" class="dapg-hud-btn danger" id="dapg-btn-logout">SALIR</button>
+  </div>
+</section>
 
-    const datosIniciales = [
-      { id: "1", nombre: "JugadorEjemplo", rol: "Decano", honorHoy: 150, honorTotal: 1240 },
-      { id: "2", nombre: "NuevoRegistro", rol: "Miembro normal", honorHoy: 80, honorTotal: 320 }
-    ];
+<section id="login" class="card">
+<h2>Iniciar sesión</h2>
+<input id="username" placeholder="Usuario">
+<input id="password" type="password" placeholder="Contraseña">
+<button>ENTRAR</button>
+<button class="secondary">CREAR CUENTA</button>
+</section>
 
-    function cargarDatos() {
-      const semanaActual = obtenerClaveSemana();
-      weekLabelEl.textContent = semanaActual;
-      const semanaGuardada = localStorage.getItem(WEEK_KEY);
+<section id="register" class="card hidden">
+<h2>Registro de jugador</h2>
+<input id="newuser" placeholder="Nombre de usuario">
+<input id="newpass" type="password" placeholder="Contraseña (12 caracteres mínimo)">
+<button>REGISTRARME</button>
+<button class="secondary">VOLVER</button>
+</section>
 
-      let lista = [];
-      try {
-        lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...datosIniciales];
-      } catch {
-        lista = [...datosIniciales];
-      }
 
-      if (semanaGuardada && semanaGuardada !== semanaActual) {
-        lista = lista.map((item) => ({
-          ...item,
-          honorHoy: 0,
-          honorTotal: 0
-        }));
-      }
+<section id="postulacion-section" class="card hidden">
+  <h2>📝 Registro de Jugador</h2>
+  <p>Completa tus datos para registrarte y pasar al grupo de WhatsApp.</p>
+  <input id="reg-name" type="text" placeholder="Tu nombre">
+  <input id="reg-age" type="number" min="5" max="99" placeholder="Tu edad">
+  <input id="reg-country" type="text" placeholder="Tu país">
+  <input id="reg-ffid" type="text" inputmode="numeric" placeholder="Tu ID de Free Fire">
+  <button id="submit-application" type="button">ENVIAR Y ENTRAR A WHATSAPP</button>
+  <button id="close-application" type="button" class="secondary">VOLVER</button>
+  <div id="application-result" class="hidden" style="margin-top:12px;"></div>
+</section>
 
-      localStorage.setItem(WEEK_KEY, semanaActual);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-      return lista;
-    }
+<section id="panel" class="card hidden">
+<h2 id="welcome">Bienvenido</h2>
+<p>¿Cuánto de honor hiciste hoy?</p>
+<input id="amount" type="number" min="0" placeholder="Cantidad de honor">
+<button>REGISTRAR HONOR</button>
+<button class="secondary">CERRAR SESIÓN</button>
+<nav id="clan-menu">
+<button type="button" data-view="ranking">🏆 CLASIFICACIÓN</button>
+<button type="button" data-view="history">📅 HISTORIAL</button>
+<button type="button" data-view="members">👥 MIEMBROS</button>
+<button type="button" data-view="ratings">⭐ CALIFICACIONES</button>
+<button type="button" data-view="admin">⚙️ ADMINISTRACIÓN</button>
+</nav>
+<section id="menu-content" class="card hidden"></section>
 
-    let registros = cargarDatos();
+</section>
 
-    function guardarYRenderizar() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
-      renderizar();
-    }
 
-    function renderizar() {
-      if (!registros.length) {
-        listaEl.innerHTML = '<div class="section-box sub-note">No hay registros. Agrega uno arriba.</div>';
-        return;
-      }
+<div id="registro-link-bar" style="margin-top:12px;">
+  <button id="open-application-btn" type="button" class="secondary">📝 FORMULARIO DE REGISTRO (FF ID)</button>
+  <button id="copy-register-link" type="button" class="secondary">🔗 COPIAR LINK DE REGISTRO</button>
+  <button id="open-applications-list-btn" type="button" class="secondary hidden">📋 VER REGISTROS</button>
+</div>
 
-      listaEl.innerHTML = registros.map((item) => `
-        <div class="member-card" data-id="${item.id}">
-          <div class="member-info">
-            <strong class="member-name">${item.nombre}</strong>
-            <span class="role-pill">${item.rol}</span>
-            <span class="honor-stat">Hoy: <strong>${item.honorHoy}</strong></span>
-            <span class="honor-stat">Semana: <strong>${item.honorTotal}</strong></span>
-          </div>
-          <div class="member-actions">
-            <input type="number" min="0" class="edit-honor-input" value="${item.honorHoy}" aria-label="Editar honor diario" />
-            <button type="button" class="btn-gaming btn-warn btn-editar-honor">Actualizar honor</button>
-            <select class="role-select" aria-label="Cambiar rol">
-              <option value="Miembro normal" ${item.rol === "Miembro normal" ? "selected" : ""}>Miembro normal</option>
-              <option value="Decano" ${item.rol === "Decano" ? "selected" : ""}>Decano</option>
-              <option value="Administrador" ${item.rol === "Administrador" ? "selected" : ""}>Administrador</option>
-            </select>
-            <button type="button" class="btn-gaming btn-save-role">Guardar rol</button>
-            <button type="button" class="btn-gaming btn-delete">Eliminar</button>
-          </div>
-        </div>
-      `).join("");
-    }
+<p id="message"></p>
+</main>
+<script src="/app.js" defer></script>
 
-    formEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById("nombreJugador").value.trim();
-      const honorHoy = Number(document.getElementById("honorHoy").value || 0);
-      const rol = document.getElementById("rolNuevo").value;
-      if (!nombre) return;
+<audio id="clanMusic" src="/musica.mp3" loop preload="auto"></audio>
+<button id="musicToggle" type="button" class="secondary"
+style="position:fixed;bottom:18px;right:18px;width:auto;z-index:9999;">
+🔊 Activar música
+</button>
 
-      const existente = registros.find((r) => r.nombre.toLowerCase() === nombre.toLowerCase());
-      if (existente) {
-        existente.honorHoy = honorHoy;
-        existente.honorTotal = Number(existente.honorTotal || 0) + honorHoy;
-        existente.rol = rol;
-      } else {
-        registros.unshift({
-          id: String(Date.now()),
-          nombre,
-          rol,
-          honorHoy,
-          honorTotal: honorHoy
-        });
-      }
 
-      formEl.reset();
-      guardarYRenderizar();
-    });
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+</script>
 
-    listaEl.addEventListener("click", (e) => {
-      const card = e.target.closest(".member-card");
-      if (!card) return;
-      const id = card.dataset.id;
-      const idx = registros.findIndex((r) => r.id === id);
-      if (idx === -1) return;
 
-      if (e.target.classList.contains("btn-delete")) {
-        registros.splice(idx, 1);
-        card.remove();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
-        if (!registros.length) renderizar();
-      } else if (e.target.classList.contains("btn-save-role")) {
-        const nuevoRol = card.querySelector(".role-select").value;
-        registros[idx].rol = nuevoRol;
-        guardarYRenderizar();
-      } else if (e.target.classList.contains("btn-editar-honor")) {
-        const nuevoHonorHoy = Number(card.querySelector(".edit-honor-input").value || 0);
-        const diferencia = nuevoHonorHoy - Number(registros[idx].honorHoy || 0);
-        registros[idx].honorHoy = nuevoHonorHoy;
-        registros[idx].honorTotal = Math.max(0, Number(registros[idx].honorTotal || 0) + diferencia);
-        guardarYRenderizar();
-      }
-    });
 
-    // Música fija al entrar (sin botón de apagar)
-    (function iniciarMusicaFija() {
-      let audioCtx = null;
-      let started = false;
+<script src="/session.js"></script>
 
-      const arrancarPulso = () => {
-        if (started) return;
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
 
-        const notas = [110, 146.83, 164.81, 196];
-        let paso = 0;
 
-        setInterval(() => {
-          if (!audioCtx) return;
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(() => {});
-          }
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = notas[paso % notas.length];
-          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.46);
-          paso++;
-        }, 500);
 
-        started = true;
-        musicStatusEl.textContent = "MÚSICA ACTIVA (SIN APAGADO)";
-      };
+<div class="dapg-audio-dock" id="dapg-audio-dock">
+  <audio id="dapg-bgm" src="/musica.mp3" loop preload="metadata"></audio>
+  <button type="button" id="dapg-vol-toggle" class="dapg-vol-btn" title="Volumen">70%</button>
+  <button type="button" id="dapg-music-toggle" class="dapg-music-btn muted" aria-label="Alternar música">🎵 Música: OFF</button>
+</div>
+<button type="button" id="dapg-show-hud" class="dapg-focus-pill">👁 HUD</button>
 
-      window.addEventListener("pointerdown", arrancarPulso, { once: true });
-      window.addEventListener("touchstart", arrancarPulso, { once: true });
-      arrancarPulso();
-    })();
-
-    renderizar();
-  </script>
+<div class="dapg-toast" id="dapg-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
