@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="gaming.css" />
+
+<div class="gaming-panel">
+  <div class="gaming-header">
+    <h2>PANEL DE HONOR & MIEMBROS</h2>
+    <span class="badge-weekly">REINICIO SEMANAL</span>
+  </div>
+
+  <!-- Aviso de confirmación rápida -->
+  <div class="confirm-box">
+    <p>
+      <strong>Confirmación rápida:</strong> Envía una captura de pantalla de tu honor al
+      <span class="phone-tag">917472618</span> para verificarlo rápido. De lo contrario,
+      deberás esperar a que se revise y apruebe dentro de la app.
+    </p>
+    <a
+      class="btn-gaming btn-wa"
+      href="https://wa.me/51917472618?text=Hola%2C%20env%C3%ADo%20captura%20de%20mi%20honor%20diario%20para%20confirmar."
+      target="_blank"
+      rel="noopener"
+    >
+      Enviar captura al 917472618
+    </a>
+  </div>
+
+  <!-- Formulario para que el miembro actualice su honor diario -->
+  <form id="form-honor-diario" class="honor-form">
+    <label for="honorHoy">Actualizar honor de hoy</label>
+    <input id="honorHoy" type="number" min="0" placeholder="Ej. 150" required />
+    <button type="submit" class="btn-gaming">Guardar honor diario</button>
+  </form>
+
+  <!-- Ejemplo de fila de miembro con acciones de rol y eliminar -->
+  <div class="member-card" data-id="123">
+    <div class="member-info">
+      <strong class="member-name">JugadorEjemplo</strong>
+      <span class="role-pill">Decano</span>
+      <span class="honor-stat">Honor: <strong>1,240</strong></span>
+    </div>
+
+    <div class="member-actions">
+      <select class="role-select" aria-label="Cambiar rol">
+        <option value="member">Miembro normal</option>
+        <option value="dean" selected>Decano</option>
+        <option value="coleader">Administrador / Co-líder</option>
+      </select>
+      <button type="button" class="btn-gaming btn-save-role">Guardar rol</button>
+      <button type="button" class="btn-gaming btn-delete">Eliminar</button>
+    </div>
+  </div>
+</div>

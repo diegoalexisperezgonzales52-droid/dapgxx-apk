@@ -1,0 +1,71 @@
+.gaming-panel {
+  background: #0d0f17;
+  color: #f3f6ff;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.12);
+  font-family: system-ui, sans-serif;
+}
+
+.gaming-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge-weekly {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffd54f;
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.confirm-box {
+  background: #151926;
+  border-left: 4px solid #00e5ff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.phone-tag {
+  color: #00e5ff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.member-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #141824;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.btn-gaming {
+  background: linear-gradient(135deg, #00e5ff, #2979ff);
+  color: #06080f;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ff1744, #b71c1c);
+  color: #fff;
+}
