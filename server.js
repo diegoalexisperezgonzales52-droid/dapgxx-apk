@@ -1,4 +1,5 @@
 const express = require("express");
+const fs = require("fs");
 const path = require("path");
 const { Pool } = require("pg");
 
@@ -12,10 +13,21 @@ const pool = new Pool({
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
 
-// Servir archivos desde www
-app.use(express.static(path.join(__dirname, "www")));
+const candidates = [
+  path.join(__dirname, "www", "index.html"),
+  path.join(__dirname, "public", "index.html"),
+  path.join(__dirname, "dist", "index.html"),
+  path.join(__dirname, "build", "index.html"),
+  path.join(__dirname, "index.html")
+];
 
-// Rutas de API
+const indexPath = candidates.find((p) => fs.existsSync(p));
+const staticDir = indexPath ? path.dirname(indexPath) : path.join(__dirname, "www");
+
+if (fs.existsSync(staticDir)) {
+  app.use(express.static(staticDir));
+}
+
 app.get("/api/db-check", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW() AS now");
@@ -25,11 +37,16 @@ app.get("/api/db-check", async (req, res) => {
   }
 });
 
-// Forzar que todo lo demás cargue el index.html de www
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "www", "index.html"));
+  if (req.path.startsWith("/api")) {
+    return res.status(404).json({ error: "Not found" });
+  }
+  if (indexPath) {
+    return res.sendFile(indexPath);
+  }
+  res.status(404).send("Not Found: index.html no encontrado en el servidor");
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor iniciado en puerto ${PORT}`);
+  console.log(`Servidor iniciado en puerto ${PORT} | staticDir=${staticDir} | indexPath=${indexPath || "NONE"}`);
 });
