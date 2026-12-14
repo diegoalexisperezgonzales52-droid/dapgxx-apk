@@ -163,6 +163,25 @@ const path = require("path");
 app.use(express.static(__dirname));
 app.use(express.static(path.join(__dirname, "public")));
 
+
+const staticDirs = [".", "public", "dist", "build", "www", "client"];
+for (const dir of staticDirs) {
+  const fullPath = path.join(__dirname, dir);
+  if (fs.existsSync(fullPath)) {
+    app.use(express.static(fullPath));
+  }
+}
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api")) return next();
+  for (const dir of staticDirs) {
+    const indexPath = path.join(__dirname, dir, "index.html");
+    if (fs.existsSync(indexPath)) {
+      return res.sendFile(indexPath);
+    }
+  }
+  return res.status(200).send("DAPGXX API ONLINE");
+});
+
 app.listen(PORT, () => {
       console.log(`API DAPGXX corriendo en puerto ${PORT}`);
     });
