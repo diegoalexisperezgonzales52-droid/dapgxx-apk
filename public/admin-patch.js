@@ -47,6 +47,51 @@
     return data;
   }
 
+  function bindAuthButtons() {
+    const loginSection = document.getElementById("login");
+    if (loginSection && !loginSection.dataset.dapgBound) {
+      loginSection.dataset.dapgBound = "1";
+      const btns = loginSection.querySelectorAll("button");
+      if (btns[0] && typeof window.login === "function") {
+        btns[0].type = "button";
+        btns[0].addEventListener("click", () => window.login());
+      }
+      if (btns[1] && typeof window.showRegister === "function") {
+        btns[1].type = "button";
+        btns[1].addEventListener("click", () => window.showRegister());
+      }
+      const passInput = document.getElementById("password");
+      if (passInput && typeof window.login === "function") {
+        passInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            window.login();
+          }
+        });
+      }
+    }
+
+    const regSection = document.getElementById("register");
+    if (regSection && !regSection.dataset.dapgBound) {
+      regSection.dataset.dapgBound = "1";
+      const btns = regSection.querySelectorAll("button");
+      if (btns[0] && typeof window.register === "function") {
+        btns[0].type = "button";
+        btns[0].addEventListener("click", () => window.register());
+      }
+      if (btns[1] && typeof window.showLogin === "function") {
+        btns[1].type = "button";
+        btns[1].addEventListener("click", () => window.showLogin());
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindAuthButtons);
+  } else {
+    bindAuthButtons();
+  }
+
   window.dapgAdmin = {
     async setRole(userId, role, msgEl, onSuccess) {
       if (!["member", "dean", "coleader"].includes(role)) {
